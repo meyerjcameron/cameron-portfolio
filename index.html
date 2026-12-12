@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#000000">
+<title>Cameron · St. Louis</title>
+<meta name="claude:search" content="A minimal personal portfolio page listing apps and dashboards grouped into games and betting, tools and work. Black background, white text, each project a link row with a short description and arrow.">
+<style>
+:root{color-scheme:dark;--bg:#000;--ink:#ededed;--dim:#8a8a8a;--line:#1f1f1f;--hover:#0d0d0d}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:680px;margin:0 auto;padding:72px 20px 48px}
+a{color:inherit;text-decoration:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<style>
+header{margin-bottom:56px}
+.who{color:var(--dim);font-size:14px;margin:0 0 20px}
+h1{font-size:40px;line-height:1.05;letter-spacing:-.02em;margin:0 0 14px;font-weight:600}
+.sub{color:var(--dim);margin:0;font-size:17px}
+</style>
+<header>
+  <p class="who">Cameron · St. Louis</p>
+  <h1>Things I've built.</h1>
+  <p class="sub">Dashboards and apps for games, tools and work, all live on Vercel.</p>
+</header>
+
+<style>
+section{margin-bottom:44px}
+h2{font-size:13px;font-weight:500;color:var(--dim);margin:0 0 6px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.row{display:block;padding:14px 10px;margin:0 -10px;border-bottom:1px solid var(--line);border-radius:6px;transition:background .15s}
+a.row:hover,a.row:focus-visible{background:var(--hover);outline:none}
+.name{font-weight:600;display:flex;gap:6px;align-items:baseline}
+.arr{color:var(--dim);font-size:14px;transition:transform .15s,color .15s}
+a.row:hover .arr{transform:translate(2px,-2px);color:var(--ink)}
+.desc{color:var(--dim);font-size:15px;margin-top:2px}
+.dom{color:#555;font-size:13px;margin-top:4px}
+.soon{font-size:12px;color:var(--dim);border:1px solid var(--line);border-radius:99px;padding:1px 8px;font-weight:400}
+</style>
+<div id="list"></div>
+
+<style>
+footer{color:#555;font-size:13px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:8px}
+</style>
+<footer><span>© 2026 Cameron</span><span>Cameron's Portfolio</span></footer>
+</main>
+
+<script>
+{
+const groups=[
+  {t:'Games & Betting',items:[
+    {n:'RLM Tracker',d:'Reverse line movement for NFL and top 25 college football.',u:'https://rlm-tracker-eight.vercel.app'}
+  ]},
+  {t:'Tools',items:[
+    {n:"Ron's Kitchen",d:'My recipes, all in one spot.',u:'https://rons-kitchen.vercel.app'},
+    {n:'Reading Roadmap',d:'What to read next.',u:'https://reading-roadmap.vercel.app'}
+  ]},
+  {t:'Work',items:[
+    {n:'Titan Sales Hub',d:'Bids, customer presentations and sales tracking.',u:'https://titan-roof-bid.vercel.app'}
+  ]}
+];
+const host=u=>u.replace(/^https?:\/\//,'').replace(/\/.*$/,'');
+const row=i=>i.u
+  ?`<a class="row" href="${i.u}" target="_blank" rel="noopener"><div class="name">${i.n}<span class="arr">↗</span></div><div class="desc">${i.d}</div><div class="dom">${host(i.u)}</div></a>`
+  :`<div class="row"><div class="name">${i.n} <span class="soon">Coming soon</span></div><div class="desc">${i.d}</div></div>`;
+document.getElementById('list').innerHTML=groups.map(g=>`<section><h2>${g.t}</h2>${g.items.map(row).join('')}</section>`).join('');
+}
+</script>
+</body>
+</html>
