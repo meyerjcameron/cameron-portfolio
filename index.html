@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#000000">
 <title>Cameron · St. Louis</title>
-<meta name="claude:search" content="A minimal personal portfolio page listing apps and dashboards grouped into games and betting, tools and work. Black background, white text, each project a link row with a short description and arrow.">
+<meta name="claude:search" content="A minimal personal portfolio page listing apps and dashboards grouped into golf, games and betting, tools and work. Black background, white text, each project a link row with a short description and arrow.">
 <style>
 :root{color-scheme:dark;--bg:#000;--ink:#ededed;--dim:#8a8a8a;--line:#1f1f1f;--hover:#0d0d0d}
 *{box-sizing:border-box;min-width:0}
@@ -26,7 +26,7 @@ h1{font-size:40px;line-height:1.05;letter-spacing:-.02em;margin:0 0 14px;font-we
 <header>
   <p class="who">Cameron · St. Louis</p>
   <h1>Things I've built.</h1>
-  <p class="sub">Dashboards and apps for games, tools and work, all live on Vercel.</p>
+  <p class="sub">Dashboards and apps for golf, games and work.</p>
 </header>
 
 <style>
@@ -51,16 +51,29 @@ footer{color:#555;font-size:13px;display:flex;justify-content:space-between;gap:
 
 <script>
 {
+const A='https://claude.ai/artifact/';
 const groups=[
+  {t:'Golf',items:[
+    {n:'Golf Wrapped 2026',d:'My season in numbers, Spotify Wrapped style.',u:A+'GMoyWTBRHMrc8DJQW5WuV1'},
+    {n:'Club Speed Tracker',d:'Driver and Rypstick speed sessions over the winter.',u:A+'FaZ9qhKBLvvQZrKqVYL94f'},
+    {n:'Fairway Ledger',d:'Paste a GHIN scorecard, track birdies, pars and bogeys.',u:A+'TJ9ZubgtrxJZqj4Ef3MbVm'},
+    {n:'Missouri Bluffs in 2K25',d:'Real course rebuilt in PGA Tour 2K25 from LiDAR data.',soon:true}
+  ]},
   {t:'Games & Betting',items:[
-    {n:'RLM Tracker',d:'Reverse line movement for NFL and top 25 college football.',u:'https://rlm-tracker-eight.vercel.app'}
+    {n:'RLM Tracker',d:'Reverse line movement for NFL and top 25 college football.',u:'https://rlm-tracker-eight.vercel.app'},
+    {n:'Valheim Cheat Sheet',d:'Bosses, gear and upgrades for our server.',u:A+'4b9UtLhWhXBPZSuD7yH8up'},
+    {n:'Valheim Forge Upgrades',d:'What each forge upgrade needs.',u:A+'G85KugBgPX5CAFpvP1j5GE'}
   ]},
   {t:'Tools',items:[
     {n:"Ron's Kitchen",d:'My recipes, all in one spot.',u:'https://rons-kitchen.vercel.app'},
-    {n:'Reading Roadmap',d:'What to read next.',u:'https://reading-roadmap.vercel.app'}
+    {n:'Reading Roadmap',d:'What to read next.',u:'https://reading-roadmap.vercel.app'},
+    {n:'Anime & Manga List',d:"Everything I've watched, read and want to.",u:A+'ECgE3dcZA1NYU8o3VaEp7r'},
+    {n:'Christmas List',d:'What I want this year.',u:A+'L6bWLJfLVaa6rcnUd97oHf'}
   ]},
   {t:'Work',items:[
-    {n:'Titan Sales Hub',d:'Bids, customer presentations and sales tracking.',u:'https://titan-roof-bid.vercel.app'}
+    {n:'Titan Sales Hub',d:'Bids, customer presentations and sales tracking.',u:'https://titan-roof-bid.vercel.app'},
+    {n:'Fall Home Checklist',d:'Poster for Titan Exteriors customers.',u:A+'FNkTgQKchiNSasWKWirEbH'},
+    {n:'Callaway Inventory Tracker',d:'Club counts across St. Louis country clubs.',u:A+'Sund3CELqLqQf4YPuGXxXk'}
   ]}
 ];
 const host=u=>u.replace(/^https?:\/\//,'').replace(/\/.*$/,'');
