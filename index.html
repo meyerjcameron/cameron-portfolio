@@ -3,100 +3,79 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
-<title>Cameron's Portfolio</title>
-<meta name="claude:search" content="A personal portfolio page in a clean Apple-style layout listing apps and dashboards grouped into golf, games and betting, tools and work. White background, frosted glass top bar, big bold headline, a large feature tile per section and light gray rounded tiles with blue Open links. Works in light and dark mode.">
+<meta name="theme-color" content="#000000">
+<title>Cameron · St. Louis</title>
+<meta name="claude:search" content="A minimal personal portfolio page listing apps and dashboards grouped into golf, games and betting, tools and work. Black background, white text, each project a link row with a short description and arrow.">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#000);--card:light-dark(#f5f5f7,#1c1c1e);--ink:light-dark(#1d1d1f,#f5f5f7);--dim:light-dark(#6e6e73,#a1a1a6);--blue:light-dark(#0066cc,#2997ff);--line:light-dark(#d2d2d7,#38383a);--bar:light-dark(rgba(255,255,255,.72),rgba(0,0,0,.72))}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:dark;--bg:#000;--ink:#ededed;--dim:#8a8a8a;--line:#1f1f1f;--hover:#0d0d0d}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.47 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue","Segoe UI",Roboto,sans-serif;letter-spacing:-.022em;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:680px;margin:0 auto;padding:72px 20px 48px}
 a{color:inherit;text-decoration:none}
-.wrap{max-width:1024px;margin:0 auto;padding:0 22px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-
+<main>
 <style>
-nav{position:sticky;top:0;z-index:10;background:var(--bar);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px)}
-nav .wrap{display:flex;align-items:center;justify-content:space-between;height:52px;font-size:13px;letter-spacing:-.01em}
-nav b{font-size:15px;font-weight:600}
-nav .links{display:flex;gap:20px;color:var(--dim);overflow-x:auto}
-nav .links a{flex:none}
-nav .links a:hover{color:var(--ink)}
-@media(max-width:600px){nav .links{display:none}}
-@media (prefers-reduced-transparency:reduce){nav{background:var(--bg);backdrop-filter:none}}
+header{margin-bottom:56px}
+.who{color:var(--dim);font-size:14px;margin:0 0 20px}
+h1{font-size:40px;line-height:1.05;letter-spacing:-.02em;margin:0 0 14px;font-weight:600}
+.sub{color:var(--dim);margin:0;font-size:17px}
 </style>
-<nav><div class="wrap"><b>Cameron</b><div class="links" id="nav"></div></div></nav>
-
-<style>
-.hero{text-align:center;padding:88px 0 56px}
-.hero p{margin:0;color:var(--dim);font-size:19px;font-weight:600;letter-spacing:.012em}
-.hero h1{font:700 clamp(44px,8vw,80px)/1.05 -apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue","Segoe UI",sans-serif;letter-spacing:-.03em;margin:8px 0 16px}
-.hero .sub{font-size:clamp(19px,2.4vw,24px);font-weight:400;color:var(--dim);letter-spacing:.009em;max-width:640px;margin:0 auto}
-</style>
-<header class="hero wrap">
-  <p>Cameron, St. Louis</p>
+<header>
+  <p class="who">Cameron · St. Louis</p>
   <h1>Things I've built.</h1>
-  <div class="sub">Apps and dashboards for golf, games and work.</div>
+  <p class="sub">Dashboards and apps for golf, games and work.</p>
 </header>
 
 <style>
-section{padding:12px 0 44px;scroll-margin-top:64px}
-h2{font:700 clamp(28px,4vw,40px)/1.1 -apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue","Segoe UI",sans-serif;letter-spacing:-.025em;margin:0 0 20px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px}
-.card{display:flex;flex-direction:column;background:var(--card);border-radius:22px;padding:30px 30px 26px;min-height:200px;transition:transform .1s ease-out}
-.card.big{grid-column:1/-1;min-height:300px;padding:44px;justify-content:center;align-items:center;text-align:center}
-.card.big h3{font:600 clamp(32px,5vw,48px)/1.08 -apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",sans-serif;letter-spacing:-.028em}
-.card.big p{font-size:21px;max-width:520px}
-.card.big .go{margin-top:0}
-.card.dark{background:light-dark(#000,#f5f5f7);color:light-dark(#f5f5f7,#1d1d1f)}
-.card.dark p,.card.dark .host{color:light-dark(#a1a1a6,#6e6e73)}
-.card.dark .go{color:light-dark(#2997ff,#0066cc)}
-.card:active{transform:scale(.98);transition-duration:.1s}
-.card:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
-.card h3{font-size:24px;line-height:1.17;font-weight:600;letter-spacing:-.018em;margin:0 0 8px}
-.card p{margin:0 0 18px;color:var(--dim);font-size:17px}
-.go{margin-top:auto;color:var(--blue);font-size:17px}
-.card:hover .go{text-decoration:underline}
-.host{font-size:12px;color:var(--dim);letter-spacing:0;margin-top:6px}
+section{margin-bottom:44px}
+h2{font-size:13px;font-weight:500;color:var(--dim);margin:0 0 6px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.row{display:block;padding:14px 10px;margin:0 -10px;border-bottom:1px solid var(--line);border-radius:6px;transition:background .15s}
+a.row:hover,a.row:focus-visible{background:var(--hover);outline:none}
+.name{font-weight:600;display:flex;gap:6px;align-items:baseline}
+.arr{color:var(--dim);font-size:14px;transition:transform .15s,color .15s}
+a.row:hover .arr{transform:translate(2px,-2px);color:var(--ink)}
+.desc{color:var(--dim);font-size:15px;margin-top:2px}
+.dom{color:#555;font-size:13px;margin-top:4px}
+.soon{font-size:12px;color:var(--dim);border:1px solid var(--line);border-radius:99px;padding:1px 8px;font-weight:400}
 </style>
-<main class="wrap" id="list"></main>
+<div id="list"></div>
 
 <style>
-footer{border-top:1px solid var(--line);margin-top:20px}
-footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:20px 22px 36px;font-size:12px;color:var(--dim);letter-spacing:-.01em}
+footer{color:#555;font-size:13px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:8px}
 </style>
-<footer><div class="wrap"><span>Copyright © 2026 Cameron. All rights reserved.</span><span>St. Louis, Missouri</span></div></footer>
+<footer><span>© 2026 Cameron</span><span>Cameron's Portfolio</span></footer>
+</main>
 
 <script>
 {
 const A='https://claude.ai/artifact/';
 const groups=[
-  {t:'Golf',id:'golf',items:[
+  {t:'Golf',items:[
     {n:'Golf Wrapped 2026',d:'My season in numbers, Spotify Wrapped style.',u:A+'GMoyWTBRHMrc8DJQW5WuV1'},
-    {n:'Golf Wrapped: All-Time',d:"Every round I've tracked, all in one recap.",u:A+'3thxzJZbTXdEcQjEBFfHN9'},
+    {n:'Golf Wrapped: All-Time',d:'Every round I\'ve tracked, all in one recap.',u:A+'3thxzJZbTXdEcQjEBFfHN9'},
     {n:'Club Speed Tracker',d:'Driver and Rypstick speed sessions over the winter.',u:A+'FaZ9qhKBLvvQZrKqVYL94f'}
   ]},
-  {t:'Games & Betting',id:'games',items:[
+  {t:'Games & Betting',items:[
     {n:'RLM Tracker',d:'Reverse line movement for NFL and top 25 college football.',u:'https://rlm-tracker-eight.vercel.app'}
   ]},
-  {t:'Tools',id:'tools',items:[
+  {t:'Tools',items:[
     {n:"Ron's Kitchen",d:'My recipes, all in one spot.',u:'https://rons-kitchen.vercel.app'},
     {n:'Reading Roadmap',d:'What to read next.',u:'https://reading-roadmap.vercel.app'},
     {n:'Christmas List',d:'What I want this year.',u:A+'L6bWLJfLVaa6rcnUd97oHf'}
   ]},
-  {t:'Work',id:'work',items:[
+  {t:'Work',items:[
     {n:'Titan Sales Hub',d:'Bids, customer presentations and sales tracking.',u:'https://titan-roof-bid.vercel.app'},
     {n:'Fall Home Checklist',d:'Poster for Titan Exteriors customers.',u:A+'FNkTgQKchiNSasWKWirEbH'}
   ]}
 ];
 const host=u=>u.replace(/^https?:\/\//,'').replace(/\/.*$/,'');
-const card=(i,big,dark)=>`<a class="card${big?' big':''}${dark?' dark':''}" href="${i.u}" target="_blank" rel="noopener"><h3>${i.n}</h3><p>${i.d}</p><div class="go">Open ›</div><div class="host">${host(i.u)}</div></a>`;
-document.getElementById('list').innerHTML=groups.map(g=>`<section id="${g.id}"><h2>${g.t}</h2><div class="grid">${g.items.map((i,k)=>card(i,k==0,g.id=='work'&&k==0)).join('')}</div></section>`).join('');
-document.getElementById('nav').innerHTML=groups.map(g=>`<a href="#${g.id}">${g.t}</a>`).join('');
+const row=i=>i.u
+  ?`<a class="row" href="${i.u}" target="_blank" rel="noopener"><div class="name">${i.n}<span class="arr">↗</span></div><div class="desc">${i.d}</div><div class="dom">${host(i.u)}</div></a>`
+  :`<div class="row"><div class="name">${i.n} <span class="soon">Coming soon</span></div><div class="desc">${i.d}</div></div>`;
+document.getElementById('list').innerHTML=groups.map(g=>`<section><h2>${g.t}</h2>${g.items.map(row).join('')}</section>`).join('');
 }
 </script>
 </body>
